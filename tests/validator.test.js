@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {inspectStructuredData} from "../src/validator.js";
+const valid={"@context":"https://schema.org","@type":"Dentist","name":"Example Dental Clinic","address":{"@type":"PostalAddress","streetAddress":"10 Main Street","addressLocality":"Raleigh","addressRegion":"NC","postalCode":"27601","addressCountry":"US"},"telephone":"+1-555-0100","url":"https://example.com"};
+test("reports empty input",()=>assert.equal(inspectStructuredData("").ok,false));
+test("finds LocalBusiness entity",()=>assert.equal(inspectStructuredData(JSON.stringify(valid)).businesses.length,1));
+test("finds entity in @graph",()=>assert.equal(inspectStructuredData(JSON.stringify({"@context":"https://schema.org","@graph":[valid]})).businesses.length,1));
+test("extracts JSON-LD from HTML",()=>assert.equal(inspectStructuredData('<script type="application/ld+json">'+JSON.stringify(valid)+'</script>').businesses.length,1));
+test("flags missing name and address",()=>{const r=inspectStructuredData(JSON.stringify({"@context":"https://schema.org","@type":"LocalBusiness"}));const codes=r.businesses[0].issues.map(x=>x.code);assert.ok(codes.includes("missing-name"));assert.ok(codes.includes("missing-address"));});
+test("handles malformed JSON",()=>assert.equal(inspectStructuredData("{").parseErrors.length,1));
+test("recognizes array types",()=>assert.equal(inspectStructuredData(JSON.stringify({...valid,"@type":["Organization","Dentist"]})).businesses.length,1));
+test("inherits context from graph",()=>assert.ok(!inspectStructuredData(JSON.stringify({"@context":"https://schema.org","@graph":[valid]})).businesses[0].issues.some(x=>x.code==="missing-context")));
+test("warns when address is not PostalAddress",()=>{const v=structuredClone(valid);delete v.address["@type"];assert.ok(inspectStructuredData(JSON.stringify(v)).businesses[0].issues.some(x=>x.code==="address-type"));});
