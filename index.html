@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e2a5a">
+<meta name="description" content="Inspect LocalBusiness JSON-LD structured data for common issues and improvements.">
+<title>LocalSchema Inspector</title>
+<link rel="stylesheet" href="src/styles.css">
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><span>LS</span> LocalSchema <b>Inspector</b></a><a href="https://developers.google.com/search/docs/appearance/structured-data/local-business" target="_blank" rel="noreferrer">Google documentation ↗</a></header>
+<main>
+<section class="intro"><p class="eyebrow">FREE · OPEN-SOURCE · BROWSER-BASED</p><h1>Check your LocalBusiness structured data.</h1><p>Paste JSON-LD or HTML containing JSON-LD. Review required fields, common data-quality issues, and useful enhancements.</p><small>Analysis runs locally in your browser. Your input is not uploaded.</small></section>
+<section class="workspace">
+<div class="panel"><div class="heading"><div><small>STEP 01</small><h2>Your structured data</h2></div><button id="sample" class="link">Load sample</button></div><label for="input">JSON-LD or page HTML</label><textarea id="input" spellcheck="false" placeholder="Paste JSON-LD or HTML containing an application/ld+json script..."></textarea><div class="actions"><small id="hint">No data entered yet.</small><button id="clear" class="link">Clear</button></div><button id="inspect" class="primary">Inspect structured data →</button><p class="fine">Independent community tool. Not a Google product or a substitute for Google's Rich Results Test.</p></div>
+<div class="panel" aria-live="polite"><div class="heading"><div><small>STEP 02</small><h2>Inspection report</h2></div><button id="copy" class="link" disabled>Copy report</button></div><div id="empty" class="empty"><h3>Your report will appear here</h3><p>Paste your LocalBusiness JSON-LD and select Inspect.</p></div><div id="result" hidden><div id="summary" class="summary"></div><div id="details"></div><button id="download" class="secondary">Download JSON report</button></div></div>
+</section>
+<section class="note"><h2>What this tool checks</h2><p>It checks JSON syntax, identifies common LocalBusiness types, reviews Google's documented name and address properties, and suggests useful fields. Recommendations do not predict rankings or guarantee rich-result display.</p></section>
+<footer>LocalSchema Inspector · Early development release <span>Built for the local search community</span></footer>
+</main><div id="toast" role="status"></div>
+</body></html>
