@@ -11,3 +11,8 @@ test("handles malformed JSON",()=>assert.equal(inspectStructuredData("{").parseE
 test("recognizes array types",()=>assert.equal(inspectStructuredData(JSON.stringify({...valid,"@type":["Organization","Dentist"]})).businesses.length,1));
 test("inherits context from graph",()=>assert.ok(!inspectStructuredData(JSON.stringify({"@context":"https://schema.org","@graph":[valid]})).businesses[0].issues.some(x=>x.code==="missing-context")));
 test("warns when address is not PostalAddress",()=>{const v=structuredClone(valid);delete v.address["@type"];assert.ok(inspectStructuredData(JSON.stringify(v)).businesses[0].issues.some(x=>x.code==="address-type"));});
+test("recognizes HVACBusiness subtype",()=>assert.equal(inspectStructuredData(JSON.stringify({...valid,"@type":"HVACBusiness"})).businesses.length,1));
+test("recognizes AutoRepair subtype",()=>assert.equal(inspectStructuredData(JSON.stringify({...valid,"@type":"AutoRepair"})).businesses.length,1));
+test("extracts JSON-LD with unquoted type attribute",()=>assert.equal(inspectStructuredData('<script type=application/ld+json>'+JSON.stringify(valid)+'</script>').businesses.length,1));
+test("finds entities inside @included",()=>assert.equal(inspectStructuredData(JSON.stringify({"@context":"https://schema.org","@included":[valid]})).businesses.length,1));
+test("reports HTML with no JSON-LD block clearly",()=>assert.match(inspectStructuredData("<html><body>No schema</body></html>").notice,/No application/));
